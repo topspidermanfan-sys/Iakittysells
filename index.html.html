@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Brainrot Showcase</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    body {
+      background: #050815;
+      color: #f8fafc;
+      font-family: system-ui, sans-serif;
+      padding: 30px;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 25px;
+      font-size: 32px;
+      font-weight: 700;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .brainrot-card {
+      background: radial-gradient(circle at top, rgba(56,189,248,0.18), rgba(15,23,42,0.95));
+      border: 1px solid rgba(148,163,184,0.4);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.15s ease-out;
+      box-shadow: 0 0 20px rgba(56,189,248,0.2);
+    }
+
+    .brainrot-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(255,255,255,0.6);
+      background: radial-gradient(circle at top, rgba(168,85,247,0.25), rgba(15,23,42,0.95));
+    }
+
+    .brainrot-card img {
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+
+    .brainrot-name {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .brainrot-stats {
+      font-size: 13px;
+      color: #9ca3af;
+      margin-bottom: 6px;
+    }
+
+    /* Popup */
+    .popup-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+    }
+
+    .popup-box {
+      background: #0f172a;
+      padding: 22px;
+      border-radius: 14px;
+      border: 1px solid rgba(148,163,184,0.4);
+      text-align: center;
+      max-width: 300px;
+    }
+
+    .popup-box p {
+      margin-bottom: 14px;
+      font-size: 15px;
+    }
+
+    .close-btn {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      background: #38bdf8;
+      color: #0f172a;
+      font-weight: 700;
+      transition: 0.15s;
+    }
+
+    .close-btn:hover {
+      filter: brightness(1.1);
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>Brainrot Showcase</h1>
+
+<div class="grid">
+
+  <!-- Los Planitos -->
+  <div class="brainrot-card" data-name="Los Planitos">
+    <img src="https://petmart.fun/storage/products/CssbABhj2PvltHUOVGJh3brBmoakVKvEfO30zYtK.png" alt="Los Planitos" />
+    <div class="brainrot-name">Los Planitos</div>
+    <div class="brainrot-stats">Money Per Second: 37M/S<br>Mutation: Bloodrot</div>
+  </div>
+
+  <!-- Los Puggies -->
+  <div class="brainrot-card" data-name="Los Puggies">
+    <img src="https://petmart.fun/storage/products/aWbtoGUxMJZNcnYGcPvAA8vlCYLPGEmlB6HvxAFq.png" alt="Los Puggies" />
+    <div class="brainrot-name">Los Puggies</div>
+    <div class="brainrot-stats">Money Per Second: 180M/S<br>Trait: Fire</div>
+  </div>
+
+</div>
+
+<!-- Cheap Brainrots Section -->
+<div style="
+  margin-top: 50px;
+  padding: 25px;
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+  background: radial-gradient(circle at top, rgba(56,189,248,0.12), rgba(15,23,42,0.95));
+  border: 1px solid rgba(148,163,184,0.4);
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: 0 0 25px rgba(56,189,248,0.25);
+">
+
+  <h2 style="
+    font-size: 26px;
+    font-weight: 800;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+  ">
+    CHEAP BRAINROTS
+  </h2>
+
+  <p style="
+    font-size: 14px;
+    color: #9ca3af;
+    margin-top: 6px;
+  ">
+    Looking For Downgrades In This Category [SOON!]
+  </p>
+
+</div>
+
+<!-- Popup -->
+<div class="popup-bg" id="popup">
+  <div class="popup-box">
+    <p id="popup-text"></p>
+    <button class="close-btn" onclick="closePopup()">Close</button>
+  </div>
+</div>
+
+<script>
+  const popup = document.getElementById("popup");
+  const popupText = document.getElementById("popup-text");
+
+  document.querySelectorAll(".brainrot-card").forEach(card => {
+    card.addEventListener("click", () => {
+      const name = card.getAttribute("data-name");
+      popupText.textContent = `DM Iakitty On Discord To Discuss And Buy The Brainrot: "${name}"`;
+      popup.style.display = "flex";
+    });
+  });
+
+  function closePopup() {
+    popup.style.display = "none";
+  }
+</script>
+
+</body>
+</html>
